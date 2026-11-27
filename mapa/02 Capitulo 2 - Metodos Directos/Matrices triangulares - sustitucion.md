@@ -80,6 +80,13 @@ Total: $(n-1)n + n = n²$ operaciones. **Todas** las variantes (acceso por filas
 > [!pendiente]
 > En la práctica, ninguna de estas implementaciones manuales le gana a `L \ b` de Julia: `\` despacha a rutinas de LAPACK/BLAS (multi-hilo, bloqueo por caché). Implementarlas a mano es para *entender* el algoritmo, no para usarlas en producción.
 
+> [!julia] En Julia: `triinf` del apunte y la Observación 2.3
+> - El apunte recomienda **vectorizar** porque en MATLAB/Octave los `for` se interpretan y son lentos. En Julia los `for` se compilan: el bucle explícito ya es rápido, y la diferencia entre versiones es sobre todo de acceso a memoria ([[2.2 - Benchmark sustitucion|Problema 2.2]]).
+> - El producto escalar `L(i,1:i-1)*x(1:i-1)` del apunte no se traduce tal cual: `L[i, 1:i-1]` es un vector **columna** en Julia y `L[i, 1:i-1] * x[1:i-1]` da error. Se escribe `dot(L[i, 1:i-1], x[1:i-1])`, como arriba (con `@view` para no copiar).
+> - `x = zeros(size(b))` funciona igual; `copy(b)` o `similar(b)` también.
+>
+> Ver [[Julia vs MATLAB-Octave#Las trampas - código que corre pero hace otra cosa|trampas 5 y 16]].
+
 ## Ver también
 - [[Metodo de Gauss - eliminacion]]
 - [[Factorizacion LU]]

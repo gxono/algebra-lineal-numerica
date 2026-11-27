@@ -14,6 +14,9 @@ $$
 $$
 con $\sigma_i$ los valores singulares de $A$ (raíces de los autovalores de $AᵀA$). Así, $\kappa_2(A^TA)=\kappa_2(A)^2$: **formar $AᵀA$ siempre empeora el condicionamiento**, elevándolo al cuadrado. Demostración completa: [[Lema 4.17]] (Capítulo 4).
 
+> [!julia] En Julia: `cond(A)` y `svd(A)` del apunte
+> `cond(A)` es igual que en MATLAB/Octave y también acepta $A$ rectangular ($\sigma_1/\sigma_m$). `svd` cambia: `[U, S, V] = svd(A)` da la SVD **completa** con `S` matriz, y en Julia `F = svd(A)` da la **reducida** (`F.U` de $n\times m$) con `F.S` **vector** de valores singulares. La completa es `svd(A; full=true)`, y si solo hacen falta los valores singulares, `svdvals(A)`. Ver [[Julia vs MATLAB-Octave#Las trampas - código que corre pero hace otra cosa|trampa 10]].
+
 ## Estabilidad hacia atrás (backward stability)
 
 Un algoritmo es *estable hacia atrás* si la solución calculada $\hat x$ (en punto flotante) es la solución **exacta** de un problema levemente perturbado ($\|\Delta A\|/\|A\|,\|\Delta b\|/\|b\|\cong\varepsilon_{maq}$). La relación general entre error hacia adelante ($\|\hat x-x\|$) y hacia atrás es

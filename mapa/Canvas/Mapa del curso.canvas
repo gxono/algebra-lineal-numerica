@@ -15,6 +15,7 @@
 		{"id":"cap2","type":"file","file":"02 Capitulo 2 - Metodos Directos/Capitulo 2 - MOC.md","x":-420,"y":-190,"width":280,"height":100},
 		{"id":"inicio","type":"file","file":"00 Indices/Inicio.md","x":-570,"y":-1640,"width":780,"height":460},
 		{"id":"pendientes","type":"file","file":"00 Indices/Pendientes - repasar antes del parcial.md","x":-1480,"y":-1040,"width":780,"height":400},
+		{"id":"parcial2","type":"file","file":"Parciales/Parcial 2 2025 - Indice.md","x":1300,"y":520,"width":300,"height":80},
 		{"id":"cap6","type":"file","file":"06 Capitulo 6 - Sistemas No Lineales/Capitulo 6 - MOC.md","x":-700,"y":480,"width":280,"height":100},
 		{"id":"cap7","type":"file","file":"07 Capitulo 7 - Autovalores/Capitulo 7 - MOC.md","x":200,"y":560,"width":280,"height":100},
 		{"id":"nota3","type":"text","text":"Capítulos 6 y 7 (parcial 2): problemas **no lineales**. El 6 resuelve F(x)=0 con punto fijo / Newton (cada paso de Newton es un sistema lineal de los Caps. 2–5). El 7 calcula autovalores, necesariamente con métodos iterativos (Abel): potencias, potencias inversas, QR.","x":-700,"y":700,"width":420,"height":160,"color":"6"}
@@ -45,6 +46,7 @@
 		{"id":"e23","fromNode":"cap4","fromSide":"bottom","toNode":"cap7","toSide":"right","label":"Schur, Gelfand → potencias"},
 		{"id":"e24","fromNode":"cap5","fromSide":"bottom","toNode":"cap7","toSide":"left","label":"A_N = tridiag(-1,2,-1) del problema modelo"},
 		{"id":"e25","fromNode":"cap6","fromSide":"right","toNode":"cap7","toSide":"left","label":"orden de convergencia; Rayleigh ≈ Newton (cúbica)"},
-		{"id":"e26","fromNode":"cap7","fromSide":"right","toNode":"tablas","toSide":"bottom"}
+		{"id":"e26","fromNode":"cap7","fromSide":"right","toNode":"tablas","toSide":"bottom"},
+		{"id":"e27","fromNode":"parcial","fromSide":"right","toNode":"parcial2","toSide":"left"}
 	]
 }

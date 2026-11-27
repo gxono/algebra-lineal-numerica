@@ -7,6 +7,9 @@ tags: [moc, capitulo1]
 > [!idea]
 > Este capítulo es solo manejo de herramienta (sintaxis de Julia, matrices, gráficos, control de flujo). No suele pesar en el parcial como contenido teórico propio, pero todo lo que se usa acá (indexado, slicing, `\` para resolver sistemas) se usa todo el curso. Tratamiento liviano a propósito.
 
+> [!julia] El apunte está en MATLAB/Octave
+> El Capítulo 1 del apunte es una introducción a MATLAB/Octave. Las equivalencias comando por comando (y las diferencias que no dan error, como `exp(A)` o `norm(A)`) están en [[Julia vs MATLAB-Octave]].
+
 ## Temas
 
 - [[Sintaxis basica de Julia]] - expresiones, matrices, indexado, operaciones elemento a elemento.

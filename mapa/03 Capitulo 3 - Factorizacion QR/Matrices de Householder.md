@@ -89,6 +89,12 @@ function qrsolve(U::AbstractMatrix{T}, R::AbstractMatrix{T}, b::AbstractVector{T
 end
 ```
 
+> [!julia] En Julia: `nargout` de `qrsolve` y la `qr` de la biblioteca
+> - El `qrsolve` del apunte calcula `e` solo si se lo piden (`if nargout > 1`). En Julia no existe `nargout`: la función devuelve siempre `x, e`, y si no se necesita el error se escribe `x, _ = qrsolve(U, R, b)`.
+> - La de la biblioteca es `F = qr(A)`. Diferencias con `[Q, R] = qr(A)` de MATLAB/Octave: `F.Q` es un objeto compacto (los reflectores, como la `U` de `qrhouse`), `Matrix(F.Q)` es la $Q$ **reducida** de $m\times n$ y `F.R` es de $n\times n$. La $Q$ completa de $m\times m$ es `F.Q * Matrix(1.0I, m, m)`. Para cuadrados mínimos alcanza con `F \ b`.
+>
+> Ver [[Julia vs MATLAB-Octave#Las trampas - código que corre pero hace otra cosa|trampa 9]].
+
 ## Ver también
 - [[Matrices ortogonales]]
 - [[Estabilidad y numero de condicion]]

@@ -53,7 +53,7 @@ $$
 
 ## [[Convergencia global de Newton - Newton-Baluev|Newton-Baluev]]
 
-$F$ convexa, $\mathcal C^1$, $F'(x)^{-1}\geq0$ para todo $x$, existe un cero ⟹ único, convergencia **global** y $x_*\leq\cdots\leq x_{k+1}\leq x_k\leq\cdots\leq x_1$. En 1D: $F$ convexa con $F'>0$.
+$F$ convexa, $\mathcal C^1$ ([[Funciones de clase Ck|qué es]]), $F'(x)^{-1}\geq0$ para todo $x$, existe un cero ⟹ único, convergencia **global** y $x_*\leq\cdots\leq x_{k+1}\leq x_k\leq\cdots\leq x_1$. En 1D: $F$ convexa con $F'>0$.
 
 Convexa: $f(y)-f(x)\geq\nabla f(x)^T(y-x)$.
 

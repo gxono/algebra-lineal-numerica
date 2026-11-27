@@ -51,6 +51,11 @@ end
 
 En Julia, `cholesky(A)` (de $LinearAlgebra$) ya está optimizada y es la que conviene usar en la práctica.
 
+> [!julia] En Julia: `chol` del apunte
+> `chol` no existe. `R = chol(A)` → `R = cholesky(A).U` (y `cholesky(A).L` $=R^T$). `cholesky` devuelve un objeto: `cholesky(A) \ b` resuelve el sistema reusando la factorización.
+>
+> **Diferencia que da error:** sobre una `Matrix` común, `cholesky` exige que `A` sea simétrica **exactamente**. Si es simétrica solo salvo redondeo (por ejemplo `A = B'*B` armada con cuentas), da `PosDefException: matrix is not Hermitian`. Solución: `cholesky(Symmetric(A))`, que usa solo el triángulo superior. Ver [[Julia vs MATLAB-Octave#Capítulo 2 - Métodos directos]].
+
 ## Costo
 
 Explotando la simetría, Cholesky cuesta $≅n³/3$ operaciones: **la mitad** de Gauss/LU ($2n³/3$), y sin necesidad de pivotear (siempre es estable para matrices sdp). Ver [[Costo computacional metodos directos]].

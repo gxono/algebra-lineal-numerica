@@ -45,6 +45,9 @@ end
 
 Resolver $Ax=b$: $L*(U*x) = A[p,:]*x = b[p]$, así que `y = triinf(L, b[p])`, `x = trisup(U, y)`.
 
+> [!julia] En Julia: `[m, k] = max(...)` de `eleupiv`
+> El apunte busca el pivote con `[m, k] = max(abs(A(j:n,j)))`. En Julia, `max` solo compara dos números (`max(v)` con un vector da error): la posición del máximo es `argmax(abs.(U[c:n, c]))`, como arriba, y el par (valor, posición) es `findmax(...)`. En los dos casos el índice es relativo al recorte, por eso se le suma `c - 1` (el `k = k+j-1` del apunte). Ver [[Julia vs MATLAB-Octave#Las trampas - código que corre pero hace otra cosa|trampa 7]].
+
 ## Propiedades de las matrices de permutación
 
 Sea $P$ la matriz que se obtiene intercambiando las filas $i,j$ de la identidad. $P$ es simétrica, $PP=I$, y $PA$/$AP$ intercambian filas/columnas de $A$. Demostraciones: [[Matrices de permutacion - P es simetrica|$P$ es simétrica]], [[Matrices de permutacion - PP=I|$PP=I$]], [[Matrices de permutacion - PA y AP intercambian filas y columnas|$PA$/$AP$ intercambian filas/columnas]].

@@ -17,6 +17,9 @@ b = [8, 4, 2]
 x = A \ b
 ```
 
+> [!julia] En Julia: `A\b` e `inv(A)*b` del apunte (Sección 1.3)
+> Funcionan igual. La diferencia está en cómo se escribe `b`: el apunte usa `b = [8 4 2]'`, que en Julia es una **matriz** de $3\times1$, y entonces `A \ b` también devuelve una matriz de $3\times1$. Para tener vectores, escribir `b = [8, 4, 2]` (con comas). En el Ejercicio 11(b), `diag(...)` para armar la tridiagonal es `diagm(-1 => ..., 0 => ..., 1 => ...)` o `Tridiagonal(...)`. Ver [[Julia vs MATLAB-Octave#Las trampas - código que corre pero hace otra cosa|trampas 6 y 17]].
+
 ## `A \ b` vs. `inv(A) * b`
 
 ```julia

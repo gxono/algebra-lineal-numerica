@@ -48,6 +48,14 @@ end
 
 Resolver $Ax=b$ con $A=LU$: $Ly=b$ (sustitución hacia adelante, $n²-n$ op.), luego $Ux=y$ (hacia atrás, $n²$ op.) - ver [[Matrices triangulares - sustitucion]].
 
+> [!julia] En Julia: `eleu` del apunte
+> - `L = eye(n)` → `L = Matrix{Float64}(I, n, n)` (`eye` no existe; `I` viene de `LinearAlgebra`).
+> - `U = float(copy(M))` no es un detalle: si `M` se escribió con enteros (`[2 1; 4 3]`), `U` sería de enteros y `U[r, :] .-= m .* U[c, :]` daría `InexactError` en cuanto `m` no sea entero. En MATLAB/Octave todo número es `double` y el problema no existe.
+> - `function [L,U] = eleu(A)` → `return L, U`, y se recibe con `L, U = eleu(A)`.
+> - La de la biblioteca: `lu(A, NoPivot())` (sin pivoteo, como `eleu`) o `lu(A)` (con pivoteo, ver [[2.10 - Funcion lu de Julia|Problema 2.10]]).
+>
+> Ver [[Julia vs MATLAB-Octave#Capítulo 2 - Métodos directos]].
+
 ## Por qué conviene factorizar una vez
 
 |                                              | costo                             |

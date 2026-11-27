@@ -30,6 +30,9 @@ Términos que se usan en varias notas sin volver a explicarlos cada vez. Orden a
 ## Fill-in
 ![[Fill-in#Definición]]
 
+## Funciones de clase $\mathcal C^k$ ($\mathcal C^1$, $\mathcal C^2$, ...)
+![[Funciones de clase Ck#Definición]]
+
 ## Function handle / matrix-free
 ![[Function handle y matrix-free#Definición]]
 

@@ -70,6 +70,10 @@ Todos los resultados del capítulo con demostración, uno por archivo (carpeta `
 
 ![[QR preserva la hermiticidad]]
 
+## 17. Cota de error de la diagonal por la parte fuera de la diagonal (Bauer-Fike; criterio de parada del Parcial 2, Problema 4)
+
+![[Cota de error de la diagonal por la parte fuera de la diagonal]]
+
 ## Además
 
 - El argumento de por qué el shift de Rayleigh se estanca en $A_N$ (la diagonal nula se conserva, vía unicidad de QR): [[7.9 - QR con shift y deflacion|Problema 7.9(b)]].

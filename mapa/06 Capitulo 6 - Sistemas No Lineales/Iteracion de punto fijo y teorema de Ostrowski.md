@@ -18,9 +18,11 @@ $$
 > ```julia
 > function punto_fijo(G, x0; tol=1e-10, maxit=1000)
 >     x = x0
->     for k in 1:maxit
+>     @inbounds for k in 1:maxit
 >         xn = G(x)
->         norm(xn - x) < tol && return xn, k
+>         if norm(xn - x) < tol
+>             return xn, k
+>         end
 >         x = xn
 >     end
 >     @warn "no convergió en $maxit iteraciones"
@@ -61,7 +63,7 @@ De la prueba sale también la **tasa**: $\|x_k-x_*\|\leq(\sigma+2\varepsilon)^k\
 
 ## Una variante útil: contracción en una bola
 
-Si además $G$ es $\mathcal C^1$ cerca de $x_*$, $\rho(G'(x_*))<1$ implica que $G$ es una **contracción** en alguna bola cerrada centrada en $x_*$ ([[6.2 - Contraccion local si rho menor que 1|Problema 6.2]]), y ahí vale todo lo del [[Contracciones y teorema de punto fijo|Teorema 6.12]] (unicidad, cota de error a priori).
+Si además $G$ es $\mathcal C^1$ ([[Funciones de clase Ck|qué es]]) cerca de $x_*$, $\rho(G'(x_*))<1$ implica que $G$ es una **contracción** en alguna bola cerrada centrada en $x_*$ ([[6.2 - Contraccion local si rho menor que 1|Problema 6.2]]), y ahí vale todo lo del [[Contracciones y teorema de punto fijo|Teorema 6.12]] (unicidad, cota de error a priori).
 
 ## Ver también
 - [[Contracciones y teorema de punto fijo]] (resultado global, sin conocer $x_*$ de antemano)

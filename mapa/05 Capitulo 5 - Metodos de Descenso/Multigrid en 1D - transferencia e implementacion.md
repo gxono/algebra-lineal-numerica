@@ -80,6 +80,9 @@ function vciclo(u, f, h, nu1, nu2)
 end
 ```
 
+> [!julia] En Julia: el código del apunte (`zeros(nc,1)`, `return`)
+> El apunte arma los vectores con `zeros(nc,1)` y `zeros(n,1)`. En Julia, `zeros(nc, 1)` es una **matriz** de $nc\times1$: las cuentas siguen andando, pero el resultado sale matriz y las funciones que esperan un vector fallan. Por eso acá se usa `zeros(n)` (vector) o una comprensión como en `restringir`. El `return` en mitad de `vciclo` (caso de la malla más gruesa) es igual en Julia. Ver [[Julia vs MATLAB-Octave#Las trampas - código que corre pero hace otra cosa|trampa 17]].
+
 **Costo:** $cn(1+\frac12+\frac14+\cdots)\leq2cn=O(n)$ - lineal en el número de incógnitas.
 
 ## El ciclo en V, visualmente

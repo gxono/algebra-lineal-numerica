@@ -25,16 +25,20 @@ Es la [[Proposicion 7.2]] aplicada a $B$. Demostración: [[Proposicion 7.7]].
 > ```julia
 > function potencias_inversas(A, u0, μ; tol=1e-10, kmax=10_000)
 >     F = lu(A - μ*I)                   # se factoriza UNA vez: O(n³)
->     u = u0 / norm(u0); v = F \ u
->     k = 0
->     while true
->         k += 1
+>     u = u0 / norm(u0)
+>     v = F \ u
+>     λ = μ
+>     for k in 1:kmax
 >         u = v / norm(v)
 >         v = F \ u                     # v_{k+1} = (A-μI)⁻¹ u_k : dos triangulares, O(n²)
 >         θ = dot(u, v)                 # cociente de Rayleigh de B = (A-μI)⁻¹
 >         λ = 1/θ + μ                   # μ_k del apunte: autovalor de A
->         (norm(v - θ*u) ≤ tol*abs(θ) || k == kmax) && return λ, u, k
+>         if norm(v - θ*u) ≤ tol*abs(θ)
+>             return λ, u, k
+>         end
 >     end
+>     @warn "no convergió en $kmax iteraciones"
+>     return λ, u, kmax
 > end
 > ```
 
@@ -45,22 +49,29 @@ Si $\mu\approx\lambda_1$, $A-\mu I$ es casi singular y $\kappa_2(A-\mu I)$ es en
 - el error se amplifica justo en la dirección donde $(A-\mu I)^{-1}$ es grande, **que es la de $x_1$**: lo que se agranda es la componente buscada;
 - el paso siguiente **normaliza**, y el factor espurio desaparece.
 
-Si $A-\mu I$ resulta numéricamente singular, alcanza con perturbar $\mu$ un poco.
+Si $A-\mu I$ resulta numéricamente singular, alcanza con perturbar $\mu$ un poco. Con shift **actualizado** (abajo) puede pasar que $\mu_k$ caiga *exactamente* sobre un autovalor y `\` aborte con `SingularException`. En ese caso $\mu_k$ ya es la respuesta: por eso el código factoriza con `lu(...; check=false)` y, si la factorización falla (`!issuccess`), devuelve $\mu_k$.
 
 **Por qué no actualizar $\mu=\mu_k$ en cada paso** (en general): habría que refactorizar $A-\mu_kI$ cada vez ($O(n^3)$ por paso), y se pierde el control sobre a qué autovalor converge. Si se acepta ese costo, $\mu_k$ = cociente de Rayleigh da la **iteración del cociente de Rayleigh**, con convergencia **cúbica** para hermíticas.
 
 > [!algoritmo] Iteración del cociente de Rayleigh (shift actualizado, [[7.5 - Potencias inversas con shift actualizado|Problema 7.5]])
 > ```julia
 > function rayleigh_iter(A, u0; μ0=0.0, tol=1e-10, kmax=100)
->     u = u0 / norm(u0); μ = μ0; k = 0
->     while k < kmax
->         k += 1
->         v = (A - μ*I) \ u             # refactoriza en cada paso
+>     u = u0 / norm(u0)
+>     μ = μ0
+>     for k in 1:kmax
+>         Fk = lu(A - μ*I; check=false) # refactoriza en cada paso
+>         if !issuccess(Fk)             # A - μI singular: μ ya ES un autovalor
+>             return μ, u, k
+>         end
+>         v = Fk \ u
 >         u = v / norm(v)
 >         μ = dot(u, A*u)               # nuevo shift = cociente de Rayleigh
->         norm(A*u - μ*u) ≤ tol*abs(μ) && break
+>         if norm(A*u - μ*u) ≤ tol*abs(μ)
+>             return μ, u, k
+>         end
 >     end
->     return μ, u, k
+>     @warn "no convergió en $kmax iteraciones"
+>     return μ, u, kmax
 > end
 > ```
 > Orden medido ([[7.5 - Potencias inversas con shift actualizado|7.5]], en `BigFloat`): **3** para $A$ simétrica, **2** para no simétrica. Errores típicos (simétrica): $8\times10^{-4}\to6\times10^{-10}\to2\times10^{-28}\to5\times10^{-84}$.

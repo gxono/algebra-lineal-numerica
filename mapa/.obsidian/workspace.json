@@ -4,21 +4,21 @@
     "type": "split",
     "children": [
       {
-        "id": "a0f1efdd00bd793a",
+        "id": "b3fcb9a864263ef7",
         "type": "tabs",
         "children": [
           {
-            "id": "e499ec0b7f230806",
+            "id": "be4a9a6fe1229755",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "06 Capitulo 6 - Sistemas No Lineales/Problemas/6.15 - Newton para x mas x a la 1 mas alfa.md",
+                "file": "06 Capitulo 6 - Sistemas No Lineales/Problemas/6.11 - Cuatro ceros y fminsearch.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "6.15 - Newton para x mas x a la 1 mas alfa"
+              "title": "6.11 - Cuatro ceros y fminsearch"
             }
           }
         ]
@@ -55,7 +55,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "condicion",
+                "query": "raíces",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -79,11 +79,12 @@
               "title": "Marcadores"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "horizontal",
-    "width": 454.16668701171875
+    "width": 327.5
   },
   "right": {
     "id": "aae3724a98d5874a",
@@ -118,7 +119,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Tablas Comparativas/Tablas Comparativas - GC vs GMRes.md",
+                "file": "06 Capitulo 6 - Sistemas No Lineales/Problemas/6.11 - Cuatro ceros y fminsearch.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -176,17 +177,16 @@
             "state": {
               "type": "advanced-tables-toolbar",
               "state": {},
-              "icon": "lucide-ghost",
-              "title": "advanced-tables-toolbar"
+              "icon": "spreadsheet",
+              "title": "Advanced Tables"
             }
           }
         ],
-        "currentTab": 5
+        "currentTab": 1
       }
     ],
     "direction": "horizontal",
-    "width": 200,
-    "collapsed": true
+    "width": 200
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -200,51 +200,51 @@
       "table-editor-obsidian:Advanced Tables Toolbar": false
     }
   },
-  "active": "e499ec0b7f230806",
+  "active": "be4a9a6fe1229755",
   "lastOpenFiles": [
-    "06 Capitulo 6 - Sistemas No Lineales/Problemas/6.5 - Contraccion para h chico.md",
-    "06 Capitulo 6 - Sistemas No Lineales/Problemas/6.7 - Demostrar Teorema 6.17.md",
-    "06 Capitulo 6 - Sistemas No Lineales/Problemas/6.4 - Region para el teorema de contraccion.md",
-    "06 Capitulo 6 - Sistemas No Lineales/Problemas/6.3 - Contraccion en acotados.md",
-    "06 Capitulo 6 - Sistemas No Lineales/Problemas/6.2 - Contraccion local si rho menor que 1.md",
-    "06 Capitulo 6 - Sistemas No Lineales/Problemas/6.1 - Rho igual a 1 no decide.md",
-    "06 Capitulo 6 - Sistemas No Lineales/Metodo de Newton - convergencia cuadratica.md",
+    "06 Capitulo 6 - Sistemas No Lineales/Problemas/6.13 - Minimo con Newton.md",
+    "06 Capitulo 6 - Sistemas No Lineales/Sistemas no lineales - planteo y jacobiano.md",
     "06 Capitulo 6 - Sistemas No Lineales/Capitulo 6 - MOC.md",
-    "Parciales/Parcial Modelo - Problema 4.md",
-    "Parciales/Parcial Modelo - Problema 3.md",
-    "04 Capitulo 4 - Metodos Iterativos Estacionarios/Teoremas/Cota de norma infinito de Gauss-Seidel para matrices e.d.d..md",
-    "04 Capitulo 4 - Metodos Iterativos Estacionarios/Teoremas/4.5(b) - Formula norma infinito.md",
-    "04 Capitulo 4 - Metodos Iterativos Estacionarios/Teoremas/Teorema de convergencia de Gauss-Seidel con e.d.d..md",
-    "Parciales/Parcial Modelo - Problema 2.md",
-    "03 Capitulo 3 - Factorizacion QR/Rotaciones de Givens.md",
-    "03 Capitulo 3 - Factorizacion QR/Ortogonalizacion de Gram-Schmidt.md",
-    "Tablas Comparativas/Costo computacional metodos directos.md",
-    "Tablas Comparativas/Comparacion metodos iterativos estacionarios.md",
-    "03 Capitulo 3 - Factorizacion QR/Teoremas/Teorema 3.5.md",
-    "05 Capitulo 5 - Metodos de Descenso/Problemas/5.15 - Programar GMRes con Givens.md",
-    "03 Capitulo 3 - Factorizacion QR/Matrices de Householder.md",
-    "03 Capitulo 3 - Factorizacion QR/Problemas/3.2 - Funcion mincuad.md",
-    "02 Capitulo 2 - Metodos Directos/Matrices triangulares - sustitucion.md",
-    "04 Capitulo 4 - Metodos Iterativos Estacionarios/Problemas/4.14 - triinf trisup un solo for.md",
-    "02 Capitulo 2 - Metodos Directos/Problemas/2.9 - Estabilidad con pivoteo.md",
-    "02 Capitulo 2 - Metodos Directos/Problemas/2.4 - trisup a partir de triinf.md",
+    "06 Capitulo 6 - Sistemas No Lineales/Problemas/Capitulo 6 - Problemas - Indice.md",
+    "06 Capitulo 6 - Sistemas No Lineales/Problemas/6.9 - Programar Newton.md",
+    "06 Capitulo 6 - Sistemas No Lineales/Problemas/6.10 - Orden experimental de Newton.md",
+    "06 Capitulo 6 - Sistemas No Lineales/Problemas/6.14 - Newton para x al cuadrado.md",
+    "06 Capitulo 6 - Sistemas No Lineales/Problemas/6.16 - Newton simplificado.md",
+    "06 Capitulo 6 - Sistemas No Lineales/Problemas/6.3 - Contraccion en acotados.md",
+    "06 Capitulo 6 - Sistemas No Lineales/Teoremas/Teorema 6.23.md",
+    "06 Capitulo 6 - Sistemas No Lineales/Metodo de Newton - definicion y buena definicion.md",
+    "06 Capitulo 6 - Sistemas No Lineales/Iteracion de punto fijo y teorema de Ostrowski.md",
+    "Parciales/Parcial 2 2025 - Problema 1.md",
+    "Glosario/Punto de atraccion.md",
+    "Glosario/Matriz de Hessenberg.md",
+    "Julia vs MATLAB-Octave.md",
+    "Referencia de Julia.md",
+    "07 Capitulo 7 - Autovalores/Problemas/7.2 - Potencias en la matriz A_N.md",
+    "Parciales/Parcial 2 2025 - Problema 4.md",
+    "Parciales/sedYCkjaS",
+    "Parciales/Parcial 2 2025 - Problema 1.md.tmp.4196.4af1cdd40dbb",
+    "Parciales/Parcial 2 2025 - Problema 1.md.tmp.4196.dfa96e4058f7",
+    "Parciales/Parcial 2 2025 - Problema 3.md",
+    "04 Capitulo 4 - Metodos Iterativos Estacionarios/Metodo de Gauss-Seidel.md",
+    "07 Capitulo 7 - Autovalores/Teoremas/Cota de error de la diagonal por la parte fuera de la diagonal.md",
+    "Parciales/Parcial 2 2025 - Problema 2.md",
+    "Parciales/Parcial 2 2025 - Problema 1.md.tmp.29440.3ceee088f48a",
+    "Glosario/Funciones de clase Ck.md",
+    "Glosario/Funciones de clase Ck.md.tmp.29440.1dc322b5215f",
+    "Parciales/Parcial 2 2025 - Indice.md",
+    "Parciales/Parcial Modelo - Indice.md",
+    "Parciales/Parcial 2 2025 - Problema 2.md.tmp.29440.ffd9ab69a351",
+    "06 Capitulo 6 - Sistemas No Lineales/Problemas/6.11 - Cuatro ceros y fminsearch.md.tmp.29440.cf4d377dc90d",
+    "07 Capitulo 7 - Autovalores/Problemas/7.11 - QR con autovalor defectuoso.md.tmp.29440.17383f78485d",
+    "07 Capitulo 7 - Autovalores/Problemas/7.10 - QR con autovalor semisimple doble.md.tmp.29440.1e417b2b89c3",
+    "06 Capitulo 6 - Sistemas No Lineales/Problemas/6.10 - Orden experimental de Newton.md.tmp.29440.efba5f32e1cd",
     "attachments/cap4-bolas-unitarias.png",
-    "04 Capitulo 4 - Metodos Iterativos Estacionarios/Problemas/4.15 - Jacobi Gauss-Seidel SOR en sistemas concretos.md.tmp.4584.d8fb0854b90b",
     "attachments/cap4-jgsor-sistema2.png",
     "attachments/cap4-jgsor-sistema1.png",
-    "05 Capitulo 5 - Metodos de Descenso/Problemas/5.7 - Comparacion metodos sistema 2D.md.tmp.4584.d48f78706c8f",
     "attachments/cap5-comparacion-2d.png",
-    "Tablas Comparativas/Tablas Comparativas - Indice.md.tmp.4584.01c9cb408151",
-    "Tablas Comparativas/Tablas Comparativas - Formulario de cotas e iteraciones.md.tmp.4584.d1a20ead98be",
     "attachments/cap5-curvas-nivel-sd-gc.png",
     "attachments/cap5-sd-gc-1d.png",
     "attachments/cap5-jacobi-gs-sor.png",
-    "Parciales/Parcial Modelo - Problema 4.md.tmp.4584.12a42b752ba8",
-    "Parciales/Parcial Modelo - Problema 4.md.tmp.4584.97bc71877430",
-    "Parciales/Parcial Modelo - Problema 4.md.tmp.4584.98d6e57c0072",
-    "Demostraciones/Demostraciones - Indice.md.tmp.4584.6a71aa37edd5",
-    "Demostraciones/Demostraciones - Capitulo 4.md.tmp.4584.25368613186d",
-    "04 Capitulo 4 - Metodos Iterativos Estacionarios/Metodo de Gauss-Seidel.md.tmp.4584.3e96b66baa60",
     "Canvas/Mapa del curso.canvas",
     "attachments/gc-poly-cambio-de-variable.png",
     "attachments/gc-poly-caso4-raices-exactas.png",

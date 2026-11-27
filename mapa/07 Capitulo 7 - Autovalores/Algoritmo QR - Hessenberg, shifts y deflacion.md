@@ -27,12 +27,22 @@ Paso $j$ ($j=1,\dots,n-2$): $x=A^{(j-1)}_{j+1:n,\,j}$, $u=\frac{x/\|x\|_2\pm e_1
 > [!algoritmo] Reducción a Hessenberg (verificada: entradas bajo la subdiagonal $\sim10^{-16}$, autovalores iguales a $10^{-14}$)
 > ```julia
 > function hessenberg_householder(A)
->     A = copy(A); n = size(A, 1)
+>     A = copy(A)
+>     n = size(A, 1)
 >     for j in 1:n-2
->         x = A[j+1:n, j]
->         nx = norm(x); nx == 0 && continue
->         s = x[1] == 0 ? 1.0 : sign(x[1])           # signo que evita cancelación
->         u = (x/nx + s*[1; zeros(n-j-1)]) / sqrt(abs(x[1])/nx + 1)
+>         x = A[j+1:n, j]                 # columna j debajo de la subdiagonal (incluida)
+>         nx = norm(x)
+>         if nx == 0                      # ya tiene los ceros: nada que hacer
+>             continue
+>         end
+>         # signo que evita cancelación (si x[1] = 0, cualquiera sirve)
+>         if x[1] == 0
+>             s = 1.0
+>         else
+>             s = sign(x[1])
+>         end
+>         e1 = [1; zeros(n-j-1)]
+>         u = (x/nx + s*e1) / sqrt(abs(x[1])/nx + 1)   # ‖u‖ = √2, H = I - u uᴴ
 >         A[j+1:n, :] -= u * (u' * A[j+1:n, :])     # Q_j A     (solo filas j+1..n)
 >         A[:, j+1:n] -= (A[:, j+1:n] * u) * u'     # (Q_j A) Q_jᴴ (solo columnas j+1..n)
 >     end
@@ -66,19 +76,28 @@ Cuando $|a^{(k)}_{n,n-1}|<\text{tol}$: aceptar $\lambda_n\approx(A_k)_{nn}$, des
 > [!algoritmo] QR con shift y deflación ([[7.9 - QR con shift y deflacion|Problema 7.9]])
 > ```julia
 > function qr_shift_deflacion(A; tol=1e-12, kmax=1000, shift=:rayleigh)
->     Ak = copy(A); n = size(A, 1); λ = zeros(n); its = Int[]
->     m = n
+>     Ak = copy(A)
+>     n = size(A, 1)
+>     λ = zeros(n)                  # autovalores
+>     its = Int[]                   # iteraciones usadas para cada autovalor
+>     m = n                         # tamaño del bloque activo
 >     while m > 1
->         B = Ak[1:m, 1:m]; it = 0
+>         B = Ak[1:m, 1:m]
+>         it = 0
 >         while abs(B[m, m-1]) ≥ tol && it < kmax
 >             it += 1
->             μ = shift == :rayleigh ? B[m, m] : wilkinson(B[m-1:m, m-1:m])
+>             if shift == :rayleigh
+>                 μ = B[m, m]
+>             else
+>                 μ = wilkinson(B[m-1:m, m-1:m])
+>             end
 >             F = qr(B - μ*I)
 >             B = F.R * Matrix(F.Q) + μ*I
 >         end
->         λ[m] = B[m, m]; push!(its, it)
+>         λ[m] = B[m, m]            # a_{m,m-1} ≈ 0: aceptar el autovalor
+>         push!(its, it)
 >         Ak[1:m, 1:m] = B
->         m -= 1                                  # deflación
+>         m -= 1                    # deflación: seguir con el bloque (m-1)×(m-1)
 >     end
 >     λ[1] = Ak[1, 1]
 >     return λ, its
@@ -86,10 +105,17 @@ Cuando $|a^{(k)}_{n,n-1}|<\text{tol}$: aceptar $\lambda_n\approx(A_k)_{nn}$, des
 >
 > # autovalor del bloque 2x2 final más cercano a su esquina (n,n)
 > function wilkinson(B)
->     a, b, c, d = B[1,1], B[1,2], B[2,1], B[2,2]
->     t = (a + d)/2; disc = sqrt(complex(t^2 - (a*d - b*c)))
->     e1, e2 = t + disc, t - disc
->     real(abs(e1 - d) ≤ abs(e2 - d) ? e1 : e2)
+>     a, b = B[1, 1], B[1, 2]
+>     c, d = B[2, 1], B[2, 2]
+>     t = (a + d) / 2
+>     disc = sqrt(complex(t^2 - (a*d - b*c)))     # puede ser complejo
+>     e1 = t + disc
+>     e2 = t - disc
+>     if abs(e1 - d) ≤ abs(e2 - d)
+>         return real(e1)
+>     else
+>         return real(e2)
+>     end
 > end
 > ```
 

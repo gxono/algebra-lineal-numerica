@@ -26,5 +26,6 @@ Fuente del enunciado: `algebra-lineal-numerica/parciales/modelo-parcial-1.pdf`. 
 
 ## Ver también
 - [[Inicio]]
+- [[Parcial 2 2025 - Indice|Parcial 2 (2025)]] (segundo parcial)
 - [[Glosario - Indice|Glosario]]
 - [[Demostraciones - Indice]]

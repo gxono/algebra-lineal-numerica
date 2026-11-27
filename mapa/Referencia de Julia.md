@@ -6,6 +6,9 @@ tags: [moc, julia]
 
 Qué función de `LinearAlgebra` (o de otro paquete estándar) llamar para cada tarea, organizado por lo que querés calcular - no alfabético. Para cada una: qué hace Julia "gratis" (ya implementado, optimizado, usar en la práctica) vs. qué implementa el vault a mano (para entender el algoritmo por dentro, ver la nota de teoría correspondiente). Todo lo de acá es `using LinearAlgebra` salvo que se indique otro paquete.
 
+> [!julia] Si el apunte nombra un comando de MATLAB/Octave
+> Equivalencias comando por comando, qué paquete hace falta y las diferencias que **no** dan error (`norm(A)`, `exp(A)`, `qr`, `lu`, ...): [[Julia vs MATLAB-Octave]].
+
 ## Normas
 
 ```julia
@@ -51,9 +54,9 @@ x = inv(A) * b        # NUNCA - más lento y menos estable, ver [[Resolver siste
 
 | Factorización | Julia (LAPACK, usar en la práctica) | Implementación del vault (para entender) |
 |---|---|---|
-| LU sin pivoteo | - (Julia siempre pivotea) | [[Factorizacion LU\|`eleu`]] |
+| LU sin pivoteo | `lu(A, NoPivot())` (por defecto `lu` pivotea) | [[Factorizacion LU\|`eleu`]] |
 | LU con pivoteo | `lu(A)` → `.L`, `.U`, `.p`, `.P` | [[Pivoteo y matrices de permutacion\|`eleupiv`]] |
-| Cholesky | `cholesky(A)` (sobre `Matrix` denso usa el triángulo superior por default; envolver en `Symmetric(A)`/`Hermitian(A)` si hace falta ser explícito) | [[Factorizacion de Cholesky\|`mi_cholesky!`]] |
+| Cholesky | `cholesky(A)` → `.U`, `.L`. Sobre una `Matrix` densa exige simetría **exacta**: si `A` es simétrica solo salvo redondeo, da `PosDefException`. En ese caso usar `cholesky(Symmetric(A))`, que lee solo el triángulo superior | [[Factorizacion de Cholesky\|`mi_cholesky!`]] |
 | QR | `qr(A)` → `.Q`, `.R` (Householder por detrás) | [[Matrices de Householder\|`qrhouse`/`qrsolve`]] |
 | QR (Gram-Schmidt) | *(Julia no expone Gram-Schmidt directamente; `qr` siempre usa Householder)* | [[Ortogonalizacion de Gram-Schmidt\|`gram_schmidt!`]] |
 
@@ -158,7 +161,7 @@ x = ssor(A, b, ω; maxiter=500)       # con ese ω, `x` sale sin ningún aviso
 
 ### `Preconditioners.jl`
 
-Construyen un objeto precondicionador para pasarle a `Pl=` en `cg`/`gmres` de `IterativeSolvers.jl` (acá la convención es $M\approx A^{-1}$, igual que en [[Precondicionamiento y GCP]] - no la convención de `pcg` de matlab/octave mencionada en las diapositivas, donde $M\approx A$).
+Construyen un objeto precondicionador para pasarle a `Pl=` en `cg`/`gmres` de `IterativeSolvers.jl`. **Convención:** `Pl` aproxima a $A$ y se aplica resolviendo un sistema con él ($z=M^{-1}r$), igual que en `pcg` de MATLAB/Octave. Es la convención **contraria** a la del apunte en [[Precondicionamiento y GCP]], donde $M\approx A^{-1}$ y se multiplica. Por ejemplo, el precondicionador de Jacobi es `Pl = Diagonal(diag(A))`, no su inversa: con la inversa, `cg` no converge. Verificado en [[Julia vs MATLAB-Octave#Verificación]].
 
 ```julia
 using Preconditioners
@@ -189,26 +192,47 @@ Confirma, con una implementación independiente de la del vault, el mismo patró
 ## Sistemas no lineales (Capítulo 6)
 
 ```julia
-# Newton a mano: el jacobiano a mano o con Symbolics
+using LinearAlgebra, CairoMakie
+
+# Ejemplo: x² + y² = 4, x² − y² = 1
+F(x, y) = [x^2 + y^2 - 4, x^2 - y^2 - 1]
+x0 = [1.6, 1.2]
+
+# El jacobiano con Symbolics (o escribirlo a mano: DF(x, y) = [2x 2y; 2x -2y])
 using Symbolics
 @variables x y
 J = Symbolics.jacobian([x^2 + y^2 - 4, x^2 - y^2 - 1], [x, y])   # Num[2x 2y; 2x -2y]
 DF = eval(build_function(J, x, y)[1])                            # función numérica DF(x, y)
 
-h = DF(x0...) \ F(x0...)          # paso de Newton: SIEMPRE \, nunca inv(...)
-F0 = lu(DF(x0...)); F0 \ F(xk...) # Newton simplificado: factorizar una vez
+# Paso de Newton: SIEMPRE \, nunca inv(...)
+h = DF(x0...) \ F(x0...)
+x1 = x0 - h
+
+# Newton simplificado: factorizar una sola vez...
+F0 = lu(DF(x0...))
+# ...y reusar la factorización en cada paso
+h = F0 \ F(x1...)
+x2 = x1 - h
 
 # Minimizar sin derivadas (equivalente de fminsearch = Nelder–Mead)
 using Optim                       # no viene con Julia: ] add Optim
-r = optimize(h, x0, NelderMead(), Optim.Options(g_tol=1e-14))
+g(v) = norm(F(v...))^2            # función a minimizar: recibe UN vector
+r = optimize(g, x0, NelderMead(), Optim.Options(g_tol=1e-14))
 Optim.minimizer(r), Optim.minimum(r), Optim.f_calls(r)
 
 # Curvas de nivel cero (sin meshgrid)
-contour!(ax, xs, ys, [f(x, y) for x in xs, y in ys], levels=[0])
+f1(x, y) = x^2 + y^2 - 4
+xs = range(-3, 3, length=300)
+ys = range(-3, 3, length=300)
+fig = Figure()
+ax = Axis(fig[1, 1], aspect=DataAspect())
+contour!(ax, xs, ys, [f1(x, y) for x in xs, y in ys], levels=[0])
+fig
 
 # Orden de convergencia experimental, y precisión extendida para verlo
 orden(e) = [log(e[k+1]/e[k]) / log(e[k]/e[k-1]) for k in 2:length(e)-1]
-setprecision(BigFloat, 500); x = BigFloat[16//10, 12//10]
+setprecision(BigFloat, 500)       # 500 bits ≈ 150 dígitos
+xb = BigFloat[16//10, 12//10]     # 16//10 es exacto; 1.6 arrastraría el error de Float64
 ```
 Ver [[Metodo de Newton - definicion y buena definicion]], [[6.9 - Programar Newton]], [[6.11 - Cuatro ceros y fminsearch]].
 
@@ -217,11 +241,26 @@ Ver [[Metodo de Newton - definicion y buena definicion]], [[6.9 - Programar Newt
 ## Autovalores (Capítulo 7)
 
 ```julia
-eigvals(A); eigen(A)              # el QR práctico de LAPACK (Hessenberg + shifts + deflación)
+using LinearAlgebra
+
+A = [2.0 1 0; 1 3 1; 0 1 4]       # ejemplo
+λ = eigvals(A)[1]
+u = eigvecs(A)[:, 1]
+v = [1.0, 0, 0]
+
+eigvals(A)                        # autovalores: el QR práctico de LAPACK (Hessenberg + shifts + deflación)
+eigen(A)                          # autovalores y autovectores: .values, .vectors
 eigvals(Symmetric(A))             # simétrica: reales, ascendentes, más rápido
-S = schur(A); S.T, S.Z            # forma de Schur: A = Z T Zᴴ (T cuasi-triangular si A es real)
-Hh = hessenberg(A); Hh.H, Hh.Q    # reducción a Hessenberg: A = Q H Qᴴ
-F = qr(A); Matrix(F.Q), F.R       # F.Q es compacta: Matrix(F.Q) para la Q explícita
+
+S = schur(A)                      # forma de Schur: A = Z T Zᴴ (T cuasi-triangular si A es real)
+S.T, S.Z
+
+Hh = hessenberg(A)                # reducción a Hessenberg: A = Q H Qᴴ
+Hh.H, Hh.Q
+
+Fqr = qr(A)                       # Fqr.Q es compacta: Matrix(Fqr.Q) para la Q explícita
+Matrix(Fqr.Q), Fqr.R
+
 rank(A - λ*I)                     # multiplicidad geométrica = n - rank
 nullspace(A - λ*I)                # base del autoespacio
 dot(u, v)                         # = uᴴv (conjuga el primero): cociente de Rayleigh dot(u, A*u)

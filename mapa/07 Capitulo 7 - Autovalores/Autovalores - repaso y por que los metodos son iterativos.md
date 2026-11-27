@@ -28,6 +28,21 @@ C_q=\begin{pmatrix}
 $$
 tiene polinomio característico **$q$** ([[Polinomio caracteristico de la matriz compañera|demostración]]). Entonces un algoritmo que calcule autovalores de cualquier matriz resuelve cualquier ecuación polinomial. Por **Abel** (no hay fórmula por radicales para grado $\geq5$), no puede existir un método **directo** general: **todo método de autovalores es iterativo**. De hecho `roots` de MATLAB/Octave calcula los autovalores de $C_q$ (en Julia, `Polynomials.roots` hace lo mismo).
 
+> [!julia] En Julia: `roots`
+> `roots` no está en la biblioteca estándar: es del paquete **Polynomials** (instalado en tu entorno). **Cuidado con el orden de los coeficientes:** `roots([1 -6 11 -6])` de MATLAB/Octave los lee de **mayor a menor** grado, y `Polynomial([...])` de Julia de **menor a mayor**. Para $x^3-6x^2+11x-6$:
+> ```julia
+> using LinearAlgebra, Polynomials
+>
+> roots(Polynomial([-6, 11, -6, 1]))   # 1, 2, 3
+>
+> # lo mismo sin paquete: autovalores de la matriz compañera
+> c = [1, -6, 11, -6]                  # orden de MATLAB: de mayor a menor grado
+> C = diagm(-1 => ones(2))
+> C[1, :] = -c[2:end] / c[1]
+> eigvals(C)                           # 1, 2, 3
+> ```
+> `C` es exactamente la $C_q$ de arriba, para el polinomio dividido por su coeficiente principal (`c[1]`). Ver [[Julia vs MATLAB-Octave#Las trampas - código que corre pero hace otra cosa|trampa 13]].
+
 ## Autovalores de $A^T$, $\bar A$, $A^H$; autovectores a izquierda
 
 $\det(\lambda I-A)=0\iff\det(\lambda I-A^T)=0\iff\det(\bar\lambda I-A^H)=0$. Luego:
@@ -62,6 +77,11 @@ Más general: $A$ es **normal** si $AA^H=A^HA$; para normales la $T$ de Schur ta
 ## En Julia
 
 ```julia
+using LinearAlgebra
+
+A = [2.0 1 0; 1 3 1; 0 1 4]   # ejemplo
+λ = eigvals(A)[1]
+
 eigvals(A)                 # autovalores (orden: ascendente si A es Symmetric/Hermitian)
 eigen(A)                   # .values, .vectors
 eigvals(Symmetric(A))      # usa el algoritmo para simétricas: reales y más rápido

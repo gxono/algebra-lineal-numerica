@@ -14,6 +14,9 @@ Todos los `> [!pendiente]` del vault, juntos en un solo lugar. No es contenido f
 > [!pendiente] `diag` en Julia vs. Octave
 > En Julia, `diag` **solo extrae** la diagonal; para construir una matriz diagonal hace falta `Diagonal(v)` o `diagm(v)` (en Octave, `diag` hace ambas cosas). Ver [[Sintaxis basica de Julia]].
 
+> [!pendiente] Comandos del apunte que en Julia corren pero hacen **otra cosa**
+> Los que no dan error son los peligrosos: `norm(A)` de una matriz es Frobenius (la 2 es `opnorm(A)`); `exp(A)`, `log(A)`, `sqrt(A)` son funciones matriciales (entrada por entrada: `exp.(A)`); `[8 4 2]'` y `zeros(n,1)` son matrices de $n\times1$, no vectores; `qr` y `svd` devuelven la versión reducida; `lu` devuelve `L` triangular y un vector `p`; y en `cg(...; Pl=M)`, `M` aproxima a $A$ (no a $A^{-1}$). Lista completa con verificación: [[Julia vs MATLAB-Octave#Las trampas - código que corre pero hace otra cosa]].
+
 > [!pendiente] Nunca calcular `inv(A)` para resolver un sistema
 > `A \ b` es más rápido (no hace falta la inversa completa) y más estable numéricamente. Ver [[Resolver sistemas lineales en Julia]].
 

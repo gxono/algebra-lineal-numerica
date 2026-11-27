@@ -14,7 +14,7 @@ tags: [capitulo6, teorema, definicion]
 
 ## Teorema 6.16 (Teorema Fundamental del Cálculo vectorial)
 
-$D$ convexo, $G\in\mathcal C^1(D)$:
+$D$ convexo, $G\in\mathcal C^1(D)$ ([[Funciones de clase Ck|qué es]]):
 $$
 G(y)-G(x)=\int_0^1G'(x+t(y-x))(y-x)\,dt,\qquad\forall x,y\in D.
 $$

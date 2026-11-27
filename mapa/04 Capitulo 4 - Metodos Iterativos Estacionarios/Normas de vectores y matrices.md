@@ -7,6 +7,9 @@ tags: [capitulo4, definicion, teorema]
 > [!idea]
 > Una norma mide "tamaño"; axiomas: $‖x‖≥0$ (y $=0$ solo si $x=0$), $‖αx‖=|α|‖x‖$, $‖x+y‖≤‖x‖+‖y‖$. La norma **inducida** en matrices ($‖A‖=\max_{x\neq0}‖Ax‖/‖x‖$) hereda submultiplicatividad: $‖AB‖≤‖A‖‖B‖$, $‖Ax‖≤‖A‖‖x‖$ - esto es lo que permite acotar cómo un método iterativo amplifica (o no) el error en cada paso.
 
+> [!julia] En Julia: `norm(A)` de una matriz **no** es la norma 2
+> En MATLAB/Octave, `norm(A)` es la norma 2 inducida y `norm(A,1)`, `norm(A,inf)` las otras dos. En Julia, `norm(A)` de una matriz es la norma de **Frobenius** ($\sqrt{\sum a_{ij}^2}$), que no es ninguna de las inducidas del curso, y **no da error**. Las inducidas son `opnorm(A)` (2), `opnorm(A, 1)` y `opnorm(A, Inf)`. Para **vectores**, `norm(v)`, `norm(v, 1)` y `norm(v, Inf)` son iguales en los dos lenguajes. Ver [[Julia vs MATLAB-Octave#Las trampas - código que corre pero hace otra cosa|trampa 1]].
+
 ## Normas de vectores en $ℝⁿ$
 
 $$

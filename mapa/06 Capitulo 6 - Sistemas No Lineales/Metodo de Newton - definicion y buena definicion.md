@@ -28,7 +28,9 @@ Es una iteración de punto fijo con $G(x)=x-F'(x)^{-1}F(x)$.
 >         h = DF(x) \ F(x)        # sistema lineal, NUNCA inv(DF(x))
 >         x = x - h
 >         X[:, k + 1] = x
->         norm(h) < tol && return x, k, X[:, 1:k+1]
+>         if norm(h) < tol
+>             return x, k, X[:, 1:k+1]
+>         end
 >     end
 >     @warn "Newton: no convergió en $miter iteraciones"
 >     return x, miter, X

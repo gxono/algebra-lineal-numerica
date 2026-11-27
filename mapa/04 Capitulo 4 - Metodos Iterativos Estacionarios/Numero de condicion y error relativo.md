@@ -26,6 +26,13 @@ $\kappa_2(A)=\lambda_{\max}/\lambda_{\min}$ (en valor absoluto). Siempre $κ(A)�
 
 Generaliza el $κ₂(A)=σ₁/σₘ$ del Capítulo 3 (ver [[Estabilidad y numero de condicion]]): mide la sensibilidad del problema de [[Minimos cuadrados y ecuaciones normales|mínimos cuadrados]] $\min\|Ax-b\|_2$. Además $\kappa_2(A^TA)=\kappa_2(A)^2$ para $A$ de rango completo por columnas - demostración completa: [[Lema 4.17]].
 
+> [!julia] En Julia: `cond` y `rcond` del apunte
+> - `cond(A)` ($\kappa_2$), `cond(A, 1)`, `cond(A, Inf)`: iguales que en MATLAB/Octave (necesitan `LinearAlgebra`).
+> - `rcond(A)` **no existe**. En MATLAB/Octave es una *estimación* barata de $1/\kappa_1(A)$; en Julia se usa `1 / cond(A, 1)`, que da el valor exacto (más caro: calcula $A^{-1}$).
+> - Para la norma de una **matriz**, `opnorm(A)`, no `norm(A)` (ver [[Normas de vectores y matrices]]).
+>
+> Ver [[Julia vs MATLAB-Octave#Capítulo 4 - Métodos iterativos estacionarios]].
+
 ## Ver también
 - [[Espectro y radio espectral]]
 - [[Estabilidad y numero de condicion]] (Capítulo 3)

@@ -51,6 +51,8 @@ Diferenciable en $x_0$ ⟹ existen todas las derivadas parciales en $x_0$ (la re
 
 $F$ es **continuamente diferenciable en $x_0$** si todas las $\frac{\partial f_i}{\partial x_j}$ son continuas en $x_0$. Es la hipótesis que se usa en casi todos los teoremas del capítulo (Ostrowski, [[Criterio de contraccion via la derivada|Corolario 6.19]], Newton).
 
+**Notación $\mathcal C^k$:** si esto vale en todo punto de un abierto $D$, se dice que $F$ es **de clase $\mathcal C^1$** en $D$ y se escribe $F\in\mathcal C^1(D)$. De la misma forma, $\mathcal C^2$ significa que también las derivadas **segundas** existen y son continuas, y $\mathcal C^0$ que $F$ es continua. Detalle, ejemplos y para qué se usa cada clase: [[Funciones de clase Ck]].
+
 ## Cómo calcular el jacobiano en Julia
 
 ```julia

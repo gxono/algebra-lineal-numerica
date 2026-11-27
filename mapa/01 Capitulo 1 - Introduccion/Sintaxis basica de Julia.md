@@ -7,6 +7,17 @@ tags: [capitulo1, definicion]
 > [!idea]
 > Vectores son columna por convención en todo el curso. $A[i,:]$ es fila $i$, $A[:,j]$ es columna $j$. `tril`/`triu`/`diag`/`Diagonal` se usan todo el tiempo desde el Capítulo 2.
 
+> [!julia] En Julia: los comandos de los Ejercicios 1-5 del apunte (MATLAB/Octave)
+> Lo que cambia respecto del apunte:
+> - se indexa con **corchetes**: `A[2, 3]`, `A[3, :]`, `A[[2, 4], :]`;
+> - `linspace(a, b, n)` → `range(a, b, n)`; `eye(n)` → `I` o `Matrix(1.0I, n, n)`; `diag(v)` → `diagm(v)`;
+> - escalar con matriz lleva punto: `F .+ 2`, `2 ./ F` (`F + 2` y `2/F` dan error);
+> - `log(A)`, `exp(C)`, `sqrt(B)`, `cos(Z)` sin punto son funciones **matriciales**: entrada por entrada es `log.(A)`, `exp.(C)`, ...;
+> - `A = [1 2 3; 4 5 6]` es una matriz de **enteros**: no acepta asignar fracciones (`InexactError`);
+> - no llamar `I` a una matriz (ya es la identidad de `LinearAlgebra`); `zeros(6, 1)` es una matriz, `zeros(6)` un vector.
+>
+> El Ejercicio 4(b) traducido está en [[#Ejercicios 4 y 5 del apunte]]. Tabla completa: [[Julia vs MATLAB-Octave#Capítulo 1 - Introducción a MATLAB-Octave]].
+
 ## Matrices y vectores
 
 ```julia
@@ -49,6 +60,39 @@ tril(A,-1)         # estrictamente inferior (sin diagonal)
 
 > [!pendiente]
 > **Diferencia clave con Octave:** en Octave, `diag` tiene doble propósito (extrae la diagonal de una matriz, o construye una matriz diagonal a partir de un vector). En Julia, `diag` **solo extrae** la diagonal; para construir hay que usar `Diagonal(v)` o `diagm(v)`.
+
+## Ejercicios 4 y 5 del apunte
+
+Ejercicio 4(b), matriz por matriz, y las operaciones del Ejercicio 5 que cambian en Julia:
+
+```julia
+using LinearAlgebra
+
+u = rand(-8:8, 1, 6)          # fila de 6 enteros aleatorios entre -8 y 8
+v = fill(2.0, 6)              # columna de 6 elementos iguales a 2
+A = rand(0:10, 4, 6)          # 4x6, enteros aleatorios entre 0 y 10
+B = 20 * rand(4, 6) .- 10     # 4x6, aleatorios entre -10 y 10
+C = triu(rand(6, 6))          # 6x6 triangular superior aleatoria
+D = diagm(vec(u))             # diagonal con u en la diagonal (diag(u) en MATLAB)
+E = rand(-9:9, 6, 6)          # 6x6, enteros aleatorios
+F = rand(-7:5, 6, 8)          # 6x8, enteros entre -7 y 5
+Id = Matrix(1.0I, 6, 6)       # identidad de orden 6 (no llamarla I)
+Z = zeros(4, 6)               # nula 4x6
+
+A + Z                         # igual que en MATLAB
+F .+ 2                        # F + 2 da error
+F / 2                         # igual que en MATLAB
+2 ./ F                        # 2/F da error (y F tiene ceros: aparecen Inf)
+v * u                         # 6x6 (columna por fila)
+u * v                         # vector de 1 elemento (fila por columna)
+D^3                           # potencia matricial
+A .^ 2                        # cada entrada al cuadrado
+log.(A)                       # entrada por entrada (log(A) da error: A no es cuadrada)
+exp(C)                        # exponencial MATRICIAL de C
+exp.(C)                       # exponencial de cada entrada
+inv(C)
+det(E)
+```
 
 ## Funciones y despacho
 

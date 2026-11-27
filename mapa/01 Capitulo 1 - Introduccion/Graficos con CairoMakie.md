@@ -7,6 +7,15 @@ tags: [capitulo1]
 > [!idea]
 > `lines(x, y)` / `scatter(x, y)` crean una figura nueva y devuelven `(fig, ax, plt)`; `lines!(ax, x, y)` / `scatter!(ax, x, y)` agregan sobre un `Axis` existente (el `!` es la convención de Julia para "función que modifica/muta algo", acá modifica la figura). Se usa todo el curso para graficar error vs. iteraciones, curvas de nivel, etc.
 
+> [!julia] En Julia: `plot`, `hold on`, `grid`, `axis` del apunte (Sección 1.2)
+> - No hay `hold on`: `lines!(ax, ...)` (con `!`) agrega al mismo eje, y `lines(...)` (sin `!`) crea una figura nueva.
+> - La grilla viene por defecto (no hace falta `grid`). El color va como argumento: `'r'` → `color=:red`, `'g.'` → `scatter!(..., color=:green)`.
+> - `title`, `xlabel`, `ylabel` → argumentos de `Axis`; `axis([a b c d])` → `limits!(ax, a, b, c, d)`; `text(2, 3, 's')` → `text!(ax, 2, 3, text="s")`; `plot3` → `lines(x, y, z)`.
+> - `gtext` (ubicar el texto con el mouse) no existe en CairoMakie, que no es interactivo.
+> - `y = f(x)` con `x` vector: escribir `f.(x)` (con punto).
+>
+> Paquete: `CairoMakie` (no viene con Julia; está instalado en tu entorno). Tabla completa: [[Julia vs MATLAB-Octave#Capítulo 1 - Introducción a MATLAB-Octave]].
+
 ## Curvas básicas
 
 ```julia

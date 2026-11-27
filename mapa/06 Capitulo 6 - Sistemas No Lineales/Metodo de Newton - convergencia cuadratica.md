@@ -26,7 +26,7 @@ Cadena de condiciones suficientes, de la más débil a la más fuerte:
 $$
 F'\text{ Lipschitz cerca de }x_*\ \Longleftarrow\ \frac{\partial^2f_i}{\partial x_j\partial x_k}\text{ acotadas cerca de }x_*\ \Longleftarrow\ F\in\mathcal C^2\text{ cerca de }x_*.
 $$
-En la práctica: **$F$ dos veces continuamente diferenciable y $F'(x_*)$ invertible ⟹ Newton cuadrático**.
+En la práctica: **$F$ dos veces continuamente diferenciable y $F'(x_*)$ invertible ⟹ Newton cuadrático**. ($F\in\mathcal C^2$ quiere decir que todas las derivadas segundas de $F$ existen y son continuas; ver [[Funciones de clase Ck]].)
 
 ## Orden de convergencia y cómo medirlo
 

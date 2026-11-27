@@ -7,6 +7,15 @@ tags: [capitulo1]
 > [!idea]
 > `for`/`while` normales, `n < 0 && return 0` como atajo de `if` de una línea, y todas las funciones de los capítulos 2-5 están escritas con este estilo: nombre, docstring con la fórmula/algoritmo, cuerpo con bucles explícitos tipados.
 
+> [!julia] En Julia: archivos `.m`, `function [s] = ...`, `help` del apunte (Secciones 1.4-1.5)
+> - No hay archivos `.m` de una función cada uno: un archivo `.jl` puede tener **varias** funciones, con cualquier nombre, y se carga con `include("archivo.jl")`.
+> - `function [s] = suma(n)` → `function suma(n) ... return s end`. Varias salidas, `function [x, e] = f(...)` → `return x, e`, y se recibe con `x, e = f(...)`.
+> - `nargout` (saber cuántas salidas pidieron) no existe: se devuelve siempre todo.
+> - `for i=1:n,` → `for i in 1:n`; `% comentario` → `# comentario`; `f = @(x) x.^2` → `f(x) = x^2` o `f = x -> x^2`.
+> - `help nombre` → `?nombre` en el REPL; `type nombre` → `@less nombre(argumentos)`.
+>
+> Tabla completa: [[Julia vs MATLAB-Octave#Capítulo 1 - Introducción a MATLAB-Octave]].
+
 ## Funciones, recursión y atajos
 
 ```julia

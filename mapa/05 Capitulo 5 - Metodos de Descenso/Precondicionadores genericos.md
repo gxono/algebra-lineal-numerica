@@ -42,6 +42,9 @@ end
 
 Si $A=R^TR+E$ con $E$ "chica" (fill-in descartado): $M=(R^TR)^{-1}$. Acción: dos sustituciones triangulares (`icholesky`, [[5.11 - GCP y Cholesky incompleta|Problema 5.11]]). Costo de preparación: factorizar **una vez**, antes de iterar.
 
+> [!julia] En Julia: `cholinc` del apunte
+> `cholinc` (en MATLAB actual, `ichol`) no tiene equivalente en la biblioteca estándar de Julia. Dos opciones: la `icholesky` propia del [[5.11 - GCP y Cholesky incompleta|Problema 5.11]] (la que usa el mapa), o `CholeskyPreconditioner(A, memoria)` del paquete **Preconditioners** (instalado en tu entorno), que se le pasa a `cg` como `Pl=` (ver [[Referencia de Julia]]). Ojo con la convención: `Pl` aproxima a $A$, no a $A^{-1}$ ([[Precondicionamiento y GCP]]).
+
 > [!idea]
 > Para matrices **tridiagonales**, Cholesky no tiene fill-in: la "incompleta" coincide con la completa, y el precondicionador es $M=A^{-1}$ **exacto** - un caso degenerado (converge en 1 sola iteración, demostración completa en [[5.11 - GCP y Cholesky incompleta|Problema 5.11]](b)), no ilustrativo de lo que pasa con precondicionadores genéricos en general. El caso interesante es **2D** (el laplaciano de 5 puntos), donde sí hay fill-in real que se descarta.
 

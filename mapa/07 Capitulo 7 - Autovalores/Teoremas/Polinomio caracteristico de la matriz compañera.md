@@ -19,10 +19,14 @@ Sea $q(t)=c_0+c_1t+\cdots+c_{n-1}t^{n-1}+t^n$ y $C_q$ su matriz compañera (prim
 Consecuencia: calcular autovalores de matrices generales es al menos tan difícil como hallar raíces de polinomios generales, y por Abel no hay método directo para $n\geq5$.
 
 ```julia
-c = [-6.0, 11.0, -6.0]                       # q(t) = t³ - 6t² + 11t - 6 = (t-1)(t-2)(t-3)
-n = length(c)
-Cq = [reshape(-reverse(c), 1, n); I(n-1) zeros(n-1)]
-eigvals(Cq)                                  # [1.0, 2.0, 3.0]
+# q(t) = t³ - 6t² + 11t - 6 = (t-1)(t-2)(t-3),  o sea  c0 = -6, c1 = 11, c2 = -6
+c0, c1, c2 = -6.0, 11.0, -6.0
+
+Cq = [-c2  -c1  -c0
+       1    0    0
+       0    1    0]
+
+eigvals(Cq)        # [1.0, 2.0, 3.0]
 ```
 
 ## Ver también

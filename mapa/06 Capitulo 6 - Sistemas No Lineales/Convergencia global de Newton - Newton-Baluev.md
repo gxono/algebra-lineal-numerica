@@ -32,7 +32,7 @@ Demostración: [[Teorema 6.29]] (incluye la unicidad, que el apunte deja como ej
 
 ## Observación 6.30 (caso $n=1$)
 
-Las hipótesis se reducen a: $F\in\mathcal C^1$, **convexa** y **$F'>0$**. Entonces Newton converge decrecientemente al único cero desde cualquier $x_0$ (desde $x_1$, que queda a la derecha de $x_*$).
+Las hipótesis se reducen a: $F\in\mathcal C^1$ ([[Funciones de clase Ck|qué es]]), **convexa** y **$F'>0$**. Entonces Newton converge decrecientemente al único cero desde cualquier $x_0$ (desde $x_1$, que queda a la derecha de $x_*$).
 
 ## Las hipótesis no son decorativas
 

@@ -87,6 +87,11 @@ end
 
 **Costo extra sobre GC:** solo **una** acción $Mξ$ más por iteración (1 vector extra en memoria).
 
+> [!julia] En Julia: `pcg` del apunte
+> El apunte avisa que en `pcg` de MATLAB/Octave el precondicionador es $M\approx A$, no $M\approx A^{-1}$ como en `gradconjp`. En Julia pasa **lo mismo**: el equivalente es `cg(A, b; Pl=M, reltol=tol, maxiter=maxit, log=true)` del paquete **IterativeSolvers** (no viene con Julia; está instalado en tu entorno), y `Pl` aproxima a $A$: se aplica resolviendo $Mz=r$. Para Jacobi es `Pl = Diagonal(diag(A))`, **no** su inversa. Con la inversa, `cg` no converge (5000 iteraciones contra 14 en la [[Julia vs MATLAB-Octave#Verificación|verificación]]).
+>
+> En cambio, `gradconjp` de arriba sigue la convención del apunte: `precon` es la acción de $M\approx A^{-1}$. Para Jacobi: `precon = v -> v ./ diag(A)`.
+
 ## Ver también
 - [[Implementacion del gradiente conjugado]]
 - [[Precondicionadores genericos]]

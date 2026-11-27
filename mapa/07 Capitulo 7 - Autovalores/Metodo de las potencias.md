@@ -46,15 +46,18 @@ Con el [[Cociente de Rayleigh y criterio de parada|cociente de Rayleigh]] como e
 > function potencias(A, u0; tol=1e-10, kmax=10_000)
 >     u = u0 / norm(u0)
 >     v = A*u
->     k = 0
->     while true
->         k += 1
+>     μ = dot(u, v)
+>     for k in 1:kmax
 >         u = v / norm(v)            # u_k
 >         v = A*u                    # v_{k+1} = A u_k (el único producto del paso)
 >         μ = dot(u, v)              # μ_k = u_kᴴ A u_k   (dot conjuga el primero)
 >         r = v - μ*u                # residuo r_k = A u_k - μ_k u_k, gratis
->         (norm(r) ≤ tol*abs(μ) || k == kmax) && return μ, u, k
+>         if norm(r) ≤ tol*abs(μ)
+>             return μ, u, k
+>         end
 >     end
+>     @warn "no convergió en $kmax iteraciones"
+>     return μ, u, kmax
 > end
 > ```
 

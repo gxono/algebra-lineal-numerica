@@ -27,6 +27,12 @@
   --callout-icon: lucide-pencil;
 }
 
+/* Comando del apunte (MATLAB/Octave) y su equivalente en Julia */
+.callout[data-callout="julia"] {
+  --callout-color: 149, 88, 178;
+  --callout-icon: lucide-code-2;
+}
+
 .markdown-rendered .MathJax {
   font-size: 1.05em;
 }

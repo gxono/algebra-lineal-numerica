@@ -17,16 +17,19 @@ $$
 > [!algoritmo] QR básico ([[7.7 - Implementar el algoritmo QR|Problema 7.7]])
 > ```julia
 > function qr_basico(A; tol=1e-10, kmax=100_000)
->     Ak = copy(A); d = diag(Ak); k = 0
->     while k < kmax
->         k += 1
+>     Ak = copy(A)
+>     d = diag(Ak)
+>     for k in 1:kmax
 >         F = qr(Ak)
 >         Ak = F.R * Matrix(F.Q)          # A_{k+1} = R_k Q_k
 >         dn = diag(Ak)
->         maximum(abs.(dn - d)) < tol && break
+>         if maximum(abs.(dn - d)) < tol  # la diagonal casi no cambió
+>             return Ak, k
+>         end
 >         d = dn
 >     end
->     return Ak, k
+>     @warn "no convergió en $kmax iteraciones"
+>     return Ak, kmax
 > end
 > ```
 
